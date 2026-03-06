@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safiri Browser</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#eef3ff,#f6f9ff);
+height:100vh;
+}
+
+/* pasek przeglądarki */
+
+.topbar{
+display:flex;
+align-items:center;
+padding:12px 18px;
+background:white;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* logo */
+
+.logo{
+display:flex;
+align-items:center;
+font-weight:bold;
+font-size:20px;
+margin-right:18px;
+color:#1f2937;
+}
+
+.logo-icon{
+width:30px;
+height:30px;
+border-radius:50%;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+margin-right:10px;
+box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* pasek adresu */
+
+.address{
+flex:1;
+display:flex;
+}
+
+.address input{
+flex:1;
+padding:11px 16px;
+border-radius:25px;
+border:1px solid #d0d7e2;
+font-size:16px;
+outline:none;
+transition:0.2s;
+}
+
+.address input:focus{
+box-shadow:0 0 0 3px rgba(79,172,254,0.25);
+border-color:#4facfe;
+}
+
+.address button{
+margin-left:10px;
+padding:10px 20px;
+border:none;
+border-radius:25px;
+background:linear-gradient(135deg,#4facfe,#00c6ff);
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.address button:hover{
+transform:scale(1.05);
+}
+
+/* ekran startowy */
+
+.home{
+text-align:center;
+margin-top:140px;
+}
+
+.big-logo{
+font-size:72px;
+font-weight:bold;
+color:#4facfe;
+letter-spacing:1px;
+}
+
+.desc{
+margin-top:15px;
+font-size:18px;
+color:#555;
+}
+
+.example{
+margin-top:25px;
+font-size:15px;
+color:#666;
+}
+
+.footer{
+position:fixed;
+bottom:15px;
+width:100%;
+text-align:center;
+font-size:13px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+
+<div class="logo">
+<div class="logo-icon"></div>
+Safiri
+</div>
+
+<div class="address">
+<input id="url" placeholder="Wpisz adres strony lub wyszukaj">
+<button onclick="go()">Idź</button>
+</div>
+
+</div>
+
+<div class="home">
+
+<div class="big-logo">Safiri</div>
+
+<div class="desc">
+Nowoczesna przeglądarka internetowa
+</div>
+
+<div class="example">
+Przykładowy adres strony: <br>
+<b>wikipedia.org</b>
+</div>
+
+</div>
+
+<div class="footer">
+Zrobione w porozumieniu z Goodle i Safiri Corporations
+</div>
+
+<script>
+
+function go(){
+
+let input=document.getElementById("url").value.trim()
+
+if(input==="") return
+
+if(input.includes(".")){
+
+if(!input.startsWith("http")){
+input="https://"+input
+}
+
+window.location.href=input
+
+}else{
+
+window.location.href="https://www.google.com/search?q="+encodeURIComponent(input)
+
+}
+
+}
+
+document.getElementById("url").addEventListener("keypress",function(e){
+if(e.key==="Enter"){
+go()
+}
+})
+
+</script>
+
+</body>
+</html>
